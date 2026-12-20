@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>AI Business Hub — Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AI Business Hub home">
+        <span class="brand-mark">✦</span><span><b>AI Business</b><small>MANAGEMENT HUB</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-link" data-page="leads"><span>◉</span> Leads Management</button>
+        <button class="nav-link" data-page="projects"><span>▤</span> Projects</button>
+        <button class="nav-link" data-page="services"><span>✧</span> Services</button>
+        <button class="nav-link" data-page="finance"><span>₹</span> Finance</button>
+        <button class="nav-link" data-page="inventory"><span>▣</span> Inventory & Subscriptions</button>
+        <button class="nav-link" data-page="team"><span>♧</span> Team Management</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="help-card"><div class="help-icon">✦</div><b>Need a hand?</b><p>Your business workspace, simplified.</p><span>AI Business Hub · v1.0</span></div>
+        <div class="profile-mini"><div class="avatar">UK</div><div><b>Business Owner</b><small>Administrator</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="pageCrumb">Dashboard</b></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="icon-btn" title="Notifications" aria-label="Notifications">♧</button><div class="avatar top-avatar">UK</div></div>
+      </header>
+      <div class="page-wrap">
+        <section id="dashboardPage" class="page active">
+          <div class="page-heading"><div><div class="eyebrow">BUSINESS AT A GLANCE</div><h1>Good to see you <span class="wave">✦</span></h1><p>Here’s what’s happening with your business today.</p></div><button class="btn btn-primary" id="quickAddBtn">＋ Quick add</button></div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel wide"><div class="panel-head"><div><h2>Revenue overview</h2><p>Income and expenses over the last 6 months</p></div><span class="select-pill">Last 6 months</span></div><div class="chart-box"><canvas id="revenueChart"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-head"><div><h2>Expense breakdown</h2><p>Where your money goes</p></div></div><div class="chart-box doughnut-box"><canvas id="expenseChart"></canvas></div><div id="expenseLegend" class="legend-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Recent activity</h2><p>Latest customer updates</p></div><button class="text-btn" data-goto="customers">View all</button></div><div id="activityList" class="activity-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Project snapshot</h2><p>Current delivery status</p></div><button class="text-btn" data-goto="projects">View all</button></div><div id="projectSnapshot" class="snapshot-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Pending tasks</h2><p>Keep your next steps moving</p></div><button class="text-btn" data-goto="team">Team tasks</button></div><div id="taskList" class="task-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Latest leads</h2><p>Opportunities to follow up</p></div><button class="text-btn" data-goto="leads">View all</button></div><div id="latestLeads" class="lead-list"></div></article>
+          </div>
+        </section>
+
+        <section id="modulePage" class="page">
+          <div class="page-heading"><div><div class="eyebrow" id="moduleEyebrow">WORKSPACE</div><h1 id="moduleTitle">Customers</h1><p id="moduleDescription">Manage your business records.</p></div><button class="btn btn-primary" id="addRecordBtn">＋ Add new</button></div>
+          <div class="panel table-panel">
+            <div class="table-toolbar"><div class="search-wrap"><span>⌕</span><input id="tableSearch" type="search" placeholder="Search records..." aria-label="Search records"></div><div class="toolbar-right"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option></select><span class="record-count" id="recordCount"></span></div></div>
+            <div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+            <div id="emptyState" class="empty-state hidden"><div class="empty-icon">▤</div><h3>No records found</h3><p>Try changing your search or add your first record.</p><button class="btn btn-secondary" id="emptyAddBtn">＋ Add record</button></div>
+          </div>
+        </section>
+
+        <section id="settingsPage" class="page">
+          <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Manage your business profile and workspace preferences.</p></div></div>
+          <div class="settings-grid">
+            <article class="panel settings-card"><div class="settings-symbol">⌂</div><h2>Business profile</h2><p>Basic information shown across your workspace.</p><form id="businessSettings" class="settings-form"><label>Business name<input name="businessName" value="AI Business Hub" required></label><label>Business email<input name="businessEmail" type="email" value="hello@yourbusiness.com"></label><label>Phone number<input name="businessPhone" value="+91 00000 00000"></label><label>Business website<input name="businessWebsite" value=""></label><button class="btn btn-primary">Save profile</button></form></article>
+            <article class="panel settings-card"><div class="settings-symbol">₹</div><h2>Currency & preferences</h2><p>Choose how financial values appear.</p><form id="preferenceSettings" class="settings-form"><label>Currency<select name="currency"><option value="INR">INR — Indian Rupee (₹)</option><option value="USD">USD — US Dollar ($)</option><option value="EUR">EUR — Euro (€)</option><option value="GBP">GBP — British Pound (£)</option></select></label><label>Dashboard owner<input name="owner" value="Business Owner"></label><button class="btn btn-primary">Save preferences</button></form><div class="settings-note">Your data is stored in this browser using LocalStorage. Export a backup regularly.</div><button class="btn btn-secondary" id="exportDataBtn">↓ Export backup (JSON)</button><button class="btn btn-danger-outline" id="resetDataBtn">Reset demo data</button></article>
+          </div>
+        </section>
+      </div>
+      <footer class="footer">© <span id="yearNow"></span> AI Business Hub <span>·</span> Built for better business decisions</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="recordModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><div class="modal-head"><div><div class="eyebrow">BUSINESS WORKSPACE</div><h2 id="modalTitle">Add record</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><form id="recordForm"><div class="form-grid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveRecordBtn">Save record</button></div></form></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
